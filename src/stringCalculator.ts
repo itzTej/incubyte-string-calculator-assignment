@@ -1,4 +1,14 @@
 export class StringCalculator {
+  private addCounter: number;
+
+  constructor() {
+    this.addCounter = 0;
+  }
+
+  getCalledCount(): number {
+    return this.addCounter;
+  }
+
   add(input: string): number {
     if (input === "") {
       return 0;
