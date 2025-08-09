@@ -62,4 +62,8 @@ describe("String Calculator", () => {
       stringCalculator.add("//@@##\n1@@##-2@@##3@@##-4@@##5@@##-6@@##-9")
     ).toThrow(new Error("negatives not allowed -2,-4,-6,-9"));
   });
+
+  test("should return the add method called count 0 initially", () => {
+    expect(stringCalculator.getCalledCount()).toBe(0);
+  });
 });
