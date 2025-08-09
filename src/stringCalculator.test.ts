@@ -38,4 +38,10 @@ describe("String Calculator", () => {
   test("should support custom delimiters", () => {
     expect(stringCalculator.add("//;\n1;2")).toBe(3);
   });
+
+  test("should throw error for negative values", () => {
+    expect(() => stringCalculator.add("1,-2,3")).toThrow(
+      new Error("negatives not allowed -2")
+    );
+  });
 });
