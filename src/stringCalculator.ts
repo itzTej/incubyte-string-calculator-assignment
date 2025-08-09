@@ -3,6 +3,10 @@ export class StringCalculator {
     if (input === "") {
       return 0;
     }
-    return parseInt(input);
+    const numbersArray = input.split(",");
+    let sum = numbersArray.reduce((acc, num) => {
+      return acc + parseInt(num);
+    }, 0);
+    return sum;
   }
 }
