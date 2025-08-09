@@ -17,6 +17,13 @@ export class StringCalculator {
     }
 
     const numbersArray = numbers.split(delimiter);
+    const negativeNumbers = numbersArray.filter(
+      (num) => parseInt(num.trim()) < 0
+    );
+    if (negativeNumbers.length > 0) {
+      throw new Error(`negatives not allowed ${negativeNumbers.join(",")}`);
+    }
+
     let sum = numbersArray.reduce((acc, num) => {
       if (isNaN(parseInt(num.trim()))) {
         throw new Error("Invalid input: non-numeric value found");
