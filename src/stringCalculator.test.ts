@@ -77,4 +77,8 @@ describe("String Calculator", () => {
     ).toThrow(new Error("negatives not allowed -2,-4,-6,-9"));
     expect(stringCalculator.getCalledCount()).toBe(3);
   });
+
+  test(" should ignore the numbers greater than 1000 and return sum", () => {
+    expect(stringCalculator.add("2,1001")).toBe(2);
+  });
 });
