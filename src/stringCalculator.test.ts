@@ -90,4 +90,9 @@ describe("String Calculator", () => {
     // Example “//[***]\n1***2***3” == 6
     expect(stringCalculator.add("//[***]\n1***2***3")).toBe(6);
   });
+
+  test("should handle delimeter of any length", () => {
+    // Example “//[((]\n1((2((3((77” == 6
+    expect(stringCalculator.add("//[((]\n1((2((3((77")).toBe(83);
+  });
 });
