@@ -4,8 +4,19 @@ export class StringCalculator {
       return 0;
     }
 
-    const numbersArray = input.split(/[\n,]/);
+    let numbers: string = input;
 
+    let delimiter: RegExp = /[,\n]/;
+
+    if (input.startsWith("//")) {
+      const match = input.match(/^\/\/(.+)\n/);
+      if (match) {
+        delimiter = new RegExp(match[1]);
+        numbers = input.substring(input.indexOf("\n") + 1);
+      }
+    }
+
+    const numbersArray = numbers.split(delimiter);
     let sum = numbersArray.reduce((acc, num) => {
       if (isNaN(parseInt(num.trim()))) {
         throw new Error("Invalid input: non-numeric value found");
