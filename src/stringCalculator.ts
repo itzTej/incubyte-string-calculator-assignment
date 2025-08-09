@@ -21,6 +21,9 @@ export class StringCalculator {
       if (isNaN(parseInt(num.trim()))) {
         throw new Error("Invalid input: non-numeric value found");
       }
+      if (parseInt(num.trim()) < 0) {
+        throw new Error(`negatives not allowed ${num.trim()}`);
+      }
       return acc + parseInt(num);
     }, 0);
 
