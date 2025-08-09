@@ -20,4 +20,8 @@ describe("String Calculator", () => {
   test("should return the number for a single number string", () => {
     expect(stringCalculator.add("5")).toBe(5);
   });
+
+  test("should return sum of numbers separated by commas", () => {
+    expect(stringCalculator.add("1,2,3,4,5")).toBe(15);
+  });
 });
