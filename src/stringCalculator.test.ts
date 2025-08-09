@@ -6,4 +6,10 @@ describe("String Calculator", () => {
   beforeEach(() => {
     stringCalculator = new StringCalculator();
   });
+
+  test("should call add method once with empty string", () => {
+    const addSpy = jest.spyOn(stringCalculator, "add");
+    stringCalculator.add("");
+    expect(addSpy).toHaveBeenCalledTimes(1);
+  });
 });
