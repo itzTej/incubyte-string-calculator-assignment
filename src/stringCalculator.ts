@@ -10,6 +10,7 @@ export class StringCalculator {
   }
 
   add(input: string): number {
+    this.addCounter++;
     if (input === "") {
       return 0;
     }
