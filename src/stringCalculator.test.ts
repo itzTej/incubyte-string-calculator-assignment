@@ -30,4 +30,8 @@ describe("String Calculator", () => {
       new Error("Invalid input: non-numeric value found")
     );
   });
+
+  test("should handle new lines between numbers", () => {
+    expect(stringCalculator.add("1\n2,3")).toBe(6);
+  });
 });
