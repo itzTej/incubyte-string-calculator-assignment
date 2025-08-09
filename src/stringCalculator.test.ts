@@ -81,4 +81,7 @@ describe("String Calculator", () => {
   test(" should ignore the numbers greater than 1000 and return sum", () => {
     expect(stringCalculator.add("2,1001")).toBe(2);
   });
+  test("should ignore the numbers greater than 1000 with custom delimiter and return sum", () => {
+    expect(stringCalculator.add("//;\n2;1001")).toBe(2);
+  });
 });
