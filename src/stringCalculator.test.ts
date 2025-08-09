@@ -56,4 +56,10 @@ describe("String Calculator", () => {
       new Error("negatives not allowed -2,-4,-6,-9")
     );
   });
+
+  test("should throw error for multiple negative values with all values included in error message with custom delimiter", () => {
+    expect(() =>
+      stringCalculator.add("//@@##\n1@@##-2@@##3@@##-4@@##5@@##-6@@##-9")
+    ).toThrow(new Error("negatives not allowed -2,-4,-6,-9"));
+  });
 });
