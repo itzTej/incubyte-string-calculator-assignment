@@ -12,4 +12,8 @@ describe("String Calculator", () => {
     stringCalculator.add("");
     expect(addSpy).toHaveBeenCalledTimes(1);
   });
+
+  test("should return 0 for an empty string", () => {
+    expect(stringCalculator.add("")).toBe(0);
+  });
 });
