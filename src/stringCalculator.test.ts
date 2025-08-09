@@ -24,4 +24,10 @@ describe("String Calculator", () => {
   test("should return sum of numbers separated by commas", () => {
     expect(stringCalculator.add("1,2,3,4,5")).toBe(15);
   });
+
+  test("should handle non-numeric strings in between", () => {
+    expect(() => stringCalculator.add("1,abc,3")).toThrow(
+      new Error("Invalid input: non-numeric value found")
+    );
+  });
 });
