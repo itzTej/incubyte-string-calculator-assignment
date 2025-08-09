@@ -95,4 +95,9 @@ describe("String Calculator", () => {
     // Example “//[((]\n1((2((3((77” == 6
     expect(stringCalculator.add("//[((]\n1((2((3((77")).toBe(83);
   });
+
+  test("should handle multiple delimeters", () => {
+    // Example “//[*][#]\n1*2#3*4” == 10
+    expect(stringCalculator.add("//[*][#]\n1*2#3*4")).toBe(10);
+  });
 });
