@@ -66,4 +66,15 @@ describe("String Calculator", () => {
   test("should return the add method called count 0 initially", () => {
     expect(stringCalculator.getCalledCount()).toBe(0);
   });
+
+  test("should increment the add method called count after calling add method", () => {
+    expect(stringCalculator.add("1,2")).toBe(3);
+    expect(stringCalculator.getCalledCount()).toBe(1);
+    expect(stringCalculator.add("//;\n1;2")).toBe(3);
+    expect(stringCalculator.getCalledCount()).toBe(2);
+    expect(() =>
+      stringCalculator.add("//@@##\n1@@##-2@@##3@@##-4@@##5@@##-6@@##-9")
+    ).toThrow(new Error("negatives not allowed -2,-4,-6,-9"));
+    expect(stringCalculator.getCalledCount()).toBe(3);
+  });
 });
