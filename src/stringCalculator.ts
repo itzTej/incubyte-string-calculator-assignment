@@ -42,6 +42,10 @@ export class StringCalculator {
       if (parseInt(num.trim()) < 0) {
         throw new Error(`negatives not allowed ${num.trim()}`);
       }
+      if (parseInt(num.trim()) > 1000) {
+        return acc; // Ignore numbers greater than 1000
+      }
+
       return acc + parseInt(num);
     }, 0);
 
