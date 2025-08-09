@@ -20,10 +20,22 @@ export class StringCalculator {
     let delimiter: RegExp = /[,\n]/;
 
     if (input.startsWith("//")) {
-      const match = input.match(/^\/\/(.+)\n/);
-      if (match) {
-        delimiter = new RegExp(match[1]);
-        numbers = input.substring(input.indexOf("\n") + 1);
+      const multiDelimiterMatch = numbers.match(/^\/\/\[(.+)\]\n(.*)$/);
+      if (multiDelimiterMatch) {
+        const [, customDelimiter, rest] = multiDelimiterMatch;
+        // Escape special regex characters in customDelimiter
+        const escapedDelimiter = customDelimiter.replace(
+          /[.*+?^${}()|[\]\\]/g,
+          "\\$&"
+        );
+        delimiter = new RegExp(escapedDelimiter);
+        numbers = rest;
+      } else {
+        const singleDelimiterMatch = input.match(/^\/\/(.+)\n(.*)$/);
+        if (singleDelimiterMatch) {
+          delimiter = new RegExp(singleDelimiterMatch[1]);
+          numbers = singleDelimiterMatch[2];
+        }
       }
     }
 
