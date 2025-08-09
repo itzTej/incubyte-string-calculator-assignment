@@ -44,4 +44,10 @@ describe("String Calculator", () => {
       new Error("negatives not allowed -2")
     );
   });
+
+  test("should throw error for negative values with custom delimiter", () => {
+    expect(() => stringCalculator.add("//#\n1#-2#3")).toThrow(
+      new Error("negatives not allowed -2")
+    );
+  });
 });
