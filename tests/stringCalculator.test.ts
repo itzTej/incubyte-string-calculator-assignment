@@ -1,4 +1,4 @@
-import { StringCalculator } from "./stringCalculator";
+import { StringCalculator } from "../src/stringCalculator";
 
 describe("String Calculator", () => {
   let stringCalculator: StringCalculator;
