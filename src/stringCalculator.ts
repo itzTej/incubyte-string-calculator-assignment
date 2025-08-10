@@ -17,29 +17,35 @@ export class StringCalculator {
 
     let numbers: string = input;
 
-    let delimiter: RegExp = /[,\n]/;
+    let delimiters: string[] = [",", "\n"];
 
     if (input.startsWith("//")) {
-      const multiDelimiterMatch = numbers.match(/^\/\/\[(.+)\]\n(.*)$/);
+      const multiDelimiterMatch = numbers.match(/^\/\/(\[.+\])+\n(.*)$/);
       if (multiDelimiterMatch) {
-        const [, customDelimiter, rest] = multiDelimiterMatch;
-        // Escape special regex characters in customDelimiter
-        const escapedDelimiter = customDelimiter.replace(
-          /[.*+?^${}()|[\]\\]/g,
-          "\\$&"
-        );
-        delimiter = new RegExp(escapedDelimiter);
-        numbers = rest;
+        // Extract all delimeters inside square brackets
+        const delimeterPart = numbers.match(/^\/\/(.+)\n/);
+        if (delimeterPart) {
+          const delimeterString = delimeterPart[1];
+          const delimeterMatches = [...delimeterString.matchAll(/\[(.+?)\]/g)];
+          delimiters = delimeterMatches.map((m) => m[1]);
+        }
+        numbers = numbers.split("\n")[1];
       } else {
+        // single delimiter character match
         const singleDelimiterMatch = input.match(/^\/\/(.+)\n(.*)$/);
         if (singleDelimiterMatch) {
-          delimiter = new RegExp(singleDelimiterMatch[1]);
+          delimiters = [singleDelimiterMatch[1]];
           numbers = singleDelimiterMatch[2];
         }
       }
     }
 
-    const numbersArray = numbers.split(delimiter);
+    // Escape delimiters for regex and join by '|'
+    const escapedDelimiters = delimiters.map((d) =>
+      d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    );
+    const delimiterRegex = new RegExp(escapedDelimiters.join("|"));
+    const numbersArray = numbers.split(delimiterRegex);
     const negativeNumbers = numbersArray.filter(
       (num) => parseInt(num.trim()) < 0
     );
