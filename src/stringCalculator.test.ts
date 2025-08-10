@@ -100,4 +100,14 @@ describe("String Calculator", () => {
     // Example “//[*][#]\n1*2#3*4” == 10
     expect(stringCalculator.add("//[*][#]\n1*2#3*4")).toBe(10);
   });
+
+  test("should handle multiple delimiters of any length", () => {
+    // Example “//[**][##]\n1**2##3**4” == 10
+    expect(stringCalculator.add("//[**][##]\n1**2##3**4")).toBe(10);
+  });
+
+  test("should handle multiple delimiters of any length", () => {
+    // Example “//[**][##][__]\n1**2##3**4__5” == 15
+    expect(stringCalculator.add("//[**][##][__]\n1**2##3**4__5")).toBe(15);
+  });
 });
